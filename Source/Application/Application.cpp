@@ -1,8 +1,12 @@
 #include "Application.h"
 #include "../includes.h"
 #include "../DockSystem/JSDock.h"
+#include "..//Source/DockSystem/DockingTab/Tab.h"
 
-void JS::App::Render()
+using namespace JS;
+using namespace JSDK;
+
+void App::Render()
 {
 	static DockPanel Panel1 = {
 		"Panel1",
@@ -22,7 +26,7 @@ void JS::App::Render()
 	ImGui::SetNextWindowPos(ViewportPos);
 	ImGui::SetNextWindowSize(ViewportSize);
 	ImGui::Begin("MainMenu", nullptr, ImGuiWindowFlags_NoCollapse);
-
+	Tab::DockBegin();
 	JSDK::DrawPanel(Panel1);
 	JSDK::UpdateDocking(Panel1, DockFlags::ALL);
 

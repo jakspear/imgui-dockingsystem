@@ -1,5 +1,4 @@
 #include "JSDock.h"
-
 #include <algorithm>
 
 using namespace JS;
